@@ -427,17 +427,8 @@ try:
     model, schema, FATAL_THRESHOLD = load_artifacts()
     accidents = load_data()
 
-    # Load ANN model separately
-    ann_model = None
-    ann_preprocessor = None
-    ann_encoder = None
-
-    try:
-        ann_model, ann_preprocessor, ann_encoder = load_ann_artifacts()
-        print("ANN model loaded successfully!")
-
-    except Exception as e:
-        print("ANN model could not be loaded:", e)
+    # ANN is deliberately NOT loaded at startup.
+    # TensorFlow is loaded only if the ANN prediction function is called.
 
 except Exception as exc:
     st.error(f"Could not load project files: {exc}")
@@ -482,6 +473,9 @@ def predict_one(values):
 # ANN Deep Learning prediction function
 
 def predict_ann(values):
+
+    # Load TensorFlow and the ANN artifacts only when ANN inference is requested.
+    ann_model, ann_preprocessor, ann_encoder = load_ann_artifacts()
 
     row = pd.DataFrame(
         [{
@@ -1513,7 +1507,14 @@ with tabs[0]:
     if "saved_prediction_values" in st.session_state:
         values = st.session_state["saved_prediction_values"]
         row, prediction, probabilities = show_prediction(values)
-        explanation_table = shap_explanation(row, prediction)
+
+        st.markdown("### Explain this prediction")
+        st.caption("SHAP is calculated only when you request it, to reduce memory use.")
+        if st.button("Run SHAP Explanation", key="run_prediction_shap"):
+            explanation_table = shap_explanation(row, prediction)
+        else:
+            explanation_table = None
+            st.info("Click **Run SHAP Explanation** to calculate feature contributions.")
 
         simple_prediction_explanation(
             prediction, probabilities, explanation_table
@@ -2446,7 +2447,10 @@ with tabs[1]:
             "confusion_matrix_results.csv was not found in the app folder."
         )
     st.divider()
-    global_shap()
+    st.subheader("Global SHAP Feature Importance")
+    st.caption("This calculation uses a sample of historical records and runs only when requested.")
+    if st.button("Calculate Global SHAP", key="calculate_global_shap"):
+        global_shap()
 
 with tabs[2]:
     st.header("Risk Pattern Explorer")
