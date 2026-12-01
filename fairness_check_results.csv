@@ -1,0 +1,4 @@
+Driver_Sex,Rows,Actual_Fatal_Cases,Predicted_Fatal_Cases,Fatal_Recall
+Female,134,1,0,0.0
+Male,2298,30,0,0.0
+Unknown,32,0,0,

@@ -1,0 +1,4 @@
+,Predicted Fatal injury,Predicted Serious Injury,Predicted Slight Injury
+Actual Fatal injury,9,4,18
+Actual Serious Injury,10,173,166
+Actual Slight Injury,74,458,1552
