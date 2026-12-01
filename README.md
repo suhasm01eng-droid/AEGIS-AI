@@ -136,6 +136,4 @@ Prediction history uses SQLite. Data stored on ephemeral hosting storage may not
 
 AEGIS AI is intended for educational, analytical, and demonstration purposes. Outputs are estimates based on historical data and model assumptions. They are not factual accident reconstructions, causal findings, emergency advice, or guarantees of safety.
 
-## Project information
 
-Add author/team details, institution, supervisor, and project year here if required by your submission guidelines.
