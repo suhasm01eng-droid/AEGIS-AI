@@ -5,3 +5,8 @@ scikit-learn
 joblib
 shap
 catboost==1.2.10
+matplotlib
+Pillow
+reportlab
+tensorflow==2.21.0
+ultralytics
